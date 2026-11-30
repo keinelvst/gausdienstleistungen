@@ -24,7 +24,7 @@
     "Umzug": {
       param: "umzug",
       titel: "Umzug in Stuttgart.",
-      sub: "Ich bin Julian Gaus. Ich trage, lade und fahre, auch kurzfristig. Schreiben Sie mir kurz, " +
+      sub: "Ihr Ansprechpartner ist Julian Gaus. Wir tragen, laden und fahren, auch kurzfristig. Schreiben Sie uns kurz, " +
            "was umzieht, und Sie bekommen meistens noch am selben Tag einen festen Preis.",
       vonLabel: "Von (PLZ / Ort)",
       nach: true,
@@ -33,8 +33,8 @@
     "Entrümpelung": {
       param: "entruempelung",
       titel: "Entrümpelung in Stuttgart.",
-      sub: "Ich bin Julian Gaus. Keller, Dachboden, Wohnung oder Haus: Ich räume leer und nehme alles mit. " +
-           "Schicken Sie mir ein paar Fotos, dann bekommen Sie einen festen Preis.",
+      sub: "Ihr Ansprechpartner ist Julian Gaus. Keller, Dachboden, Wohnung oder Haus: Wir räumen leer und nehmen alles mit. " +
+           "Schicken Sie uns ein paar Fotos, dann bekommen Sie einen festen Preis.",
       vonLabel: "Wo? (PLZ / Ort)",
       nach: false,
       umfang: ["Keller oder Dachboden", "Garage", "Wohnung", "Haus", "Haushaltsauflösung", "Einzelne Sachen"]
@@ -42,8 +42,8 @@
     "Transport": {
       param: "transport",
       titel: "Transport in Stuttgart.",
-      sub: "Ich bin Julian Gaus. Ein Sofa, eine Waschmaschine oder eine volle Ladung, auch kurzfristig " +
-           "und am Wochenende. Schreiben Sie mir kurz, was wohin soll.",
+      sub: "Ihr Ansprechpartner ist Julian Gaus. Ein Sofa, eine Waschmaschine oder eine volle Ladung, auch kurzfristig " +
+           "und am Wochenende. Schreiben Sie uns kurz, was wohin soll.",
       vonLabel: "Von (PLZ / Ort)",
       nach: true,
       umfang: ["Ein einzelnes Stück", "Mehrere Möbel", "Transporter voll"]
