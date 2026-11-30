@@ -23,27 +23,27 @@
   var LEISTUNGEN = {
     "Umzug": {
       param: "umzug",
-      titel: "Umzug in Stuttgart – zum Festpreis",
-      sub: "Wir tragen, laden und fahren – auch kurzfristig. Schreiben Sie kurz, was umzieht, " +
-           "und Sie bekommen schnell einen klaren Preis.",
+      titel: "Umzug in Stuttgart.",
+      sub: "Ich bin Julian Gaus. Ich trage, lade und fahre, auch kurzfristig. Schreiben Sie mir kurz, " +
+           "was umzieht, und Sie bekommen meistens noch am selben Tag einen festen Preis.",
       vonLabel: "Von (PLZ / Ort)",
       nach: true,
       umfang: ["1 Zimmer / WG-Zimmer", "2 Zimmer", "3 Zimmer", "4 Zimmer oder mehr", "Nur einzelne Möbel"]
     },
     "Entrümpelung": {
       param: "entruempelung",
-      titel: "Entrümpelung in Stuttgart – schnell & zum Festpreis",
-      sub: "Keller, Dachboden, Wohnung oder Haus: Wir räumen leer und entsorgen. " +
-           "Schicken Sie ein paar Fotos – Sie bekommen schnell einen Festpreis.",
+      titel: "Entrümpelung in Stuttgart.",
+      sub: "Ich bin Julian Gaus. Keller, Dachboden, Wohnung oder Haus: Ich räume leer und nehme alles mit. " +
+           "Schicken Sie mir ein paar Fotos, dann bekommen Sie einen festen Preis.",
       vonLabel: "Wo? (PLZ / Ort)",
       nach: false,
       umfang: ["Keller oder Dachboden", "Garage", "Wohnung", "Haus", "Haushaltsauflösung", "Einzelne Sachen"]
     },
     "Transport": {
       param: "transport",
-      titel: "Transporte in Stuttgart – auch kurzfristig",
-      sub: "Einzelne Möbel, Waschmaschine oder eine volle Ladung – mit Tragehilfe, wenn nötig. " +
-           "Kurz anfragen, schnell Preis bekommen.",
+      titel: "Transport in Stuttgart.",
+      sub: "Ich bin Julian Gaus. Ein Sofa, eine Waschmaschine oder eine volle Ladung, auch kurzfristig " +
+           "und am Wochenende. Schreiben Sie mir kurz, was wohin soll.",
       vonLabel: "Von (PLZ / Ort)",
       nach: true,
       umfang: ["Ein einzelnes Stück", "Mehrere Möbel", "Transporter voll"]
@@ -83,7 +83,7 @@
     var optionen = cfg ? cfg.umfang : [];
     umfangFeld.hidden = optionen.length === 0;
     if (optionen.length) {
-      umfang.appendChild(new Option("Bitte wählen …", ""));
+      umfang.appendChild(new Option("Bitte wählen", ""));
       optionen.forEach(function (o) { umfang.appendChild(new Option(o, o)); });
     }
   }

@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://keinelvst.github.io/gausdienstleistungen/">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230e3a53'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Arial,sans-serif'%20font-size='19'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -47,38 +48,40 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="index.html">
-        <span class="brand-logo" aria-hidden="true">G</span>
-        <div>
-          <p class="brand-name">Gausdienstleistungen</p>
-          <p class="brand-tag">Umzug · Entrümpelung · Transport – Stuttgart</p>
-        </div>
+        <span class="brand-name">Gaus</span>
+        <span class="brand-tag">Dienstleistungen</span>
       </a>
       <p class="header-kontakt">
-        <a class="header-tel" href="tel:+491626806273">+49&nbsp;162&nbsp;6806273</a>
-        <span class="header-sub">Julian Gaus ist direkt am Apparat</span>
+        <a class="header-tel" href="tel:+491626806273">0162&nbsp;680&nbsp;62&nbsp;73</a>
+        <span class="header-sub">Anruf oder WhatsApp</span>
       </p>
     </div>
   </header>
 
   <section class="hero">
     <div class="wrap">
-      <!-- Überschrift und Untertitel werden je nach Werbeanzeige angepasst:
-           index.html?leistung=umzug | entruempelung | transport  (siehe anfrage.js) -->
-      <h1 id="hero-titel">Umzug, Entrümpelung &amp;&nbsp;Transport in&nbsp;Stuttgart</h1>
-      <p class="hero-sub" id="hero-sub">Persönlich, kurzfristig und zum Festpreis. Schreiben Sie kurz, worum es geht –
-         Sie bekommen schnell eine klare Antwort mit Preis.</p>
-      <div class="hero-cta">
-        <a class="btn btn-wa" href="#anfrage">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.5 0-9.98 4.47-9.98 9.97 0 1.76.46 3.47 1.34 4.98L2 22l5.18-1.36a9.96 9.96 0 0 0 4.86 1.24h.01c5.5 0 9.97-4.47 9.97-9.97A9.9 9.9 0 0 0 19.1 4.9 9.9 9.9 0 0 0 12.04 2Zm0 18.2h-.01a8.3 8.3 0 0 1-4.22-1.16l-.3-.18-3.07.8.82-3-.2-.3a8.26 8.26 0 0 1-1.27-4.4c0-4.56 3.72-8.27 8.28-8.27a8.2 8.2 0 0 1 5.85 2.43 8.2 8.2 0 0 1 2.42 5.86c0 4.56-3.71 8.27-8.27 8.27h-.03Zm4.54-6.2c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.38-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.3-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
-          Kostenlos anfragen
-        </a>
-        <a class="btn btn-call" href="tel:+491626806273">Jetzt anrufen</a>
+      <!-- FOTO: Sobald es ein echtes Foto gibt (Transporter, Sie bei der Arbeit),
+           Datei als bilder/hero.jpg ablegen, bei der nächsten Zeile class="hero-grid mit-foto"
+           setzen und den auskommentierten <figure>-Block unten aktivieren. -->
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Stuttgart und Umgebung</p>
+          <!-- Überschrift und Text werden je nach Werbeanzeige angepasst:
+               index.html?leistung=umzug | entruempelung | transport  (siehe anfrage.js) -->
+          <h1 id="hero-titel">Umzug.<br>Entrümpelung.<br>Transport.</h1>
+          <p class="hero-sub" id="hero-sub">Ich bin Julian Gaus. Schreiben Sie mir kurz, worum es geht,
+             am besten mit ein paar Fotos. Sie bekommen meistens noch am selben Tag einen festen Preis.</p>
+          <div class="hero-cta">
+            <a class="btn btn-dark" href="#anfrage">Anfrage schreiben</a>
+            <a class="btn btn-line" href="tel:+491626806273">Anrufen: 0162&nbsp;680&nbsp;62&nbsp;73</a>
+          </div>
+        </div>
+        <!--
+        <figure class="hero-foto">
+          <img src="bilder/hero.jpg" alt="Transporter von Gausdienstleistungen" width="800" height="600">
+        </figure>
+        -->
       </div>
-      <ul class="trust">
-        <li>Festpreis vorab – keine Überraschungen</li>
-        <li>Kurzfristige Termine möglich</li>
-        <li>Ein Ansprechpartner von Anfang bis Ende</li>
-      </ul>
     </div>
   </section>
 
@@ -86,77 +89,55 @@
 
     <section id="leistungen" class="section">
       <div class="wrap">
-        <h2>Unsere Leistungen</h2>
-        <div class="cards">
-          <article class="card service">
-            <h3>Umzüge</h3>
-            <p>Privat- und kleine Firmenumzüge in Stuttgart und Umgebung – vom WG-Zimmer bis zur Wohnung.
-               Wir tragen, laden und fahren.</p>
-            <ul>
-              <li>Tragen in jede Etage, mit oder ohne Aufzug</li>
-              <li>Möbelab- und -aufbau auf Wunsch</li>
-              <li>Halteverbotszone auf Wunsch</li>
-            </ul>
-            <a class="service-link" href="#anfrage" data-leistung="Umzug">Umzug anfragen →</a>
-          </article>
-          <article class="card service">
-            <h3>Entrümpelungen</h3>
-            <p>Keller, Dachboden, Garage, Wohnung oder Haus – wir räumen leer und kümmern uns um den Abtransport.</p>
-            <ul>
-              <li>Auch Haushaltsauflösungen</li>
-              <li>Abtransport und Entsorgung inklusive</li>
-              <li>Preis oft schon anhand von Fotos</li>
-            </ul>
-            <a class="service-link" href="#anfrage" data-leistung="Entrümpelung">Entrümpelung anfragen →</a>
-          </article>
-          <article class="card service">
-            <h3>Transporte</h3>
-            <p>Einzelne Möbel, Waschmaschine, Kleinanzeigen-Kauf oder eine volle Transporterladung –
-               in der Region und auf Wunsch deutschlandweit.</p>
-            <ul>
-              <li>Mit Tragehilfe, wenn nötig</li>
-              <li>Auch kurzfristig und am Wochenende</li>
-              <li>Direktfahrt ohne Umwege</li>
-            </ul>
-            <a class="service-link" href="#anfrage" data-leistung="Transport">Transport anfragen →</a>
-          </article>
+        <h2>Was ich mache</h2>
+        <ul class="leistungen">
+          <li>
+            <h3>Umzug</h3>
+            <p>Wohnungen, WG-Zimmer und kleine Büros in Stuttgart und Umgebung. Ich trage, lade und fahre,
+               bei Bedarf mit Helfer. Möbelabbau und Halteverbotszone gibt es auf Wunsch dazu.</p>
+            <a class="leistung-link" href="#anfrage" data-leistung="Umzug">Umzug anfragen</a>
+          </li>
+          <li>
+            <h3>Entrümpelung</h3>
+            <p>Keller, Dachboden, Garage, Wohnung oder ein ganzes Haus. Ich räume leer und nehme alles mit,
+               die Entsorgung ist im Preis drin. Für ein Angebot reichen meistens ein paar Fotos.</p>
+            <a class="leistung-link" href="#anfrage" data-leistung="Entrümpelung">Entrümpelung anfragen</a>
+          </li>
+          <li>
+            <h3>Transport</h3>
+            <p>Ein Sofa, eine Waschmaschine, der Kleinanzeigen-Kauf aus Ludwigsburg oder eine volle Ladung.
+               In der Region und auf Wunsch deutschlandweit, auch am Wochenende.</p>
+            <a class="leistung-link" href="#anfrage" data-leistung="Transport">Transport anfragen</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Der Preis steht vorher fest.</h2>
+        <p>Sie bekommen ein Angebot, bevor ich losfahre. Was wir ausmachen, gilt. Für Umzüge und Transporte
+           können Sie vorab im <a href="preisrechner.html">Preisrechner</a> schauen, in welchem Rahmen es liegt.</p>
+      </div>
+    </section>
+
+    <section id="anfrage" class="section section-alt">
+      <div class="wrap anfrage-grid">
+        <div>
+          <h2>Anfrage schreiben</h2>
+          <p>Der Knopf öffnet WhatsApp mit Ihrer fertigen Nachricht. Dort können Sie noch etwas ändern und
+             Fotos anhängen, bevor Sie absenden. Ohne WhatsApp geht es genauso per E-Mail.</p>
+          <ul class="kontakt-liste">
+            <li><span>Telefon</span><a href="tel:+491626806273">0162 680 62 73</a></li>
+            <li><span>WhatsApp</span><a href="https://wa.me/491626806273?text=Hallo%20Julian%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener">Chat öffnen</a></li>
+            <li><span>E-Mail</span><a href="mailto:gaus.julian6@gmail.com">gaus.julian6@gmail.com</a></li>
+          </ul>
         </div>
-      </div>
-    </section>
-
-    <section id="ablauf" class="section section-alt">
-      <div class="wrap">
-        <h2>So einfach geht's</h2>
-        <ol class="steps">
-          <li class="card">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Anfrage schicken</h3>
-            <p>Kurzes Formular ausfüllen oder anrufen. Am besten gleich ein paar Fotos per WhatsApp mitschicken.</p>
-          </li>
-          <li class="card">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Festpreis bekommen</h3>
-            <p>Sie erhalten schnell ein klares Angebot mit Preis und Termin – unverbindlich.</p>
-          </li>
-          <li class="card">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Erledigt</h3>
-            <p>Zum vereinbarten Termin wird gepackt, getragen und gefahren. Sie zahlen den vereinbarten Preis.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="anfrage" class="section">
-      <div class="wrap">
-        <h2>Jetzt unverbindlich anfragen</h2>
-        <p class="section-intro">Dauert keine Minute. Der Knopf öffnet WhatsApp mit Ihrer fertigen Anfrage –
-           Sie können sie dort noch ändern und Fotos anhängen, bevor Sie absenden.</p>
         <form id="anfrage-form" class="card form-card" novalidate>
           <div class="field">
             <label for="a-leistung">Was brauchen Sie? <span class="req">*</span></label>
             <select id="a-leistung" required>
-              <option value="">Bitte wählen …</option>
+              <option value="">Bitte wählen</option>
               <option>Umzug</option>
               <option>Entrümpelung</option>
               <option>Transport</option>
@@ -166,11 +147,11 @@
           <div class="field-row">
             <div class="field">
               <label for="a-von" id="a-von-label">Von (PLZ / Ort) <span class="req">*</span></label>
-              <input type="text" id="a-von" placeholder="z. B. 70569 Stuttgart" autocomplete="postal-code" required>
+              <input type="text" id="a-von" placeholder="70569 Stuttgart" autocomplete="postal-code" required>
             </div>
             <div class="field" id="feld-nach">
               <label for="a-nach">Nach (PLZ / Ort) <span class="req">*</span></label>
-              <input type="text" id="a-nach" placeholder="z. B. 70173 Stuttgart">
+              <input type="text" id="a-nach" placeholder="70173 Stuttgart">
             </div>
           </div>
           <div class="field-row">
@@ -185,67 +166,58 @@
           </div>
           <div class="field">
             <label for="a-details">Details</label>
-            <textarea id="a-details" rows="4" placeholder="z. B. 3. OG ohne Aufzug, Sofa, Waschmaschine, ca. 20 Kartons"></textarea>
+            <textarea id="a-details" rows="4" placeholder="3. OG ohne Aufzug, Sofa, Waschmaschine, ca. 20 Kartons"></textarea>
           </div>
           <div class="field">
             <label for="a-name">Ihr Name</label>
-            <input type="text" id="a-name" autocomplete="name" placeholder="Vor- und Nachname">
+            <input type="text" id="a-name" autocomplete="name">
           </div>
           <p class="field-error" id="a-fehler" role="alert" hidden></p>
           <button type="submit" class="btn btn-wa btn-block" data-kanal="whatsapp">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.5 0-9.98 4.47-9.98 9.97 0 1.76.46 3.47 1.34 4.98L2 22l5.18-1.36a9.96 9.96 0 0 0 4.86 1.24h.01c5.5 0 9.97-4.47 9.97-9.97A9.9 9.9 0 0 0 19.1 4.9 9.9 9.9 0 0 0 12.04 2Zm0 18.2h-.01a8.3 8.3 0 0 1-4.22-1.16l-.3-.18-3.07.8.82-3-.2-.3a8.26 8.26 0 0 1-1.27-4.4c0-4.56 3.72-8.27 8.28-8.27a8.2 8.2 0 0 1 5.85 2.43 8.2 8.2 0 0 1 2.42 5.86c0 4.56-3.71 8.27-8.27 8.27h-.03Zm4.54-6.2c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.38-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.3-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
-            Anfrage per WhatsApp senden
+            Per WhatsApp senden
           </button>
-          <button type="submit" class="btn btn-outline btn-block" data-kanal="email">Lieber per E-Mail senden</button>
-          <p class="form-alt">Oder direkt anrufen: <a href="tel:+491626806273">+49&nbsp;162&nbsp;6806273</a></p>
+          <button type="submit" class="btn btn-outline btn-block" data-kanal="email">Per E-Mail senden</button>
         </form>
       </div>
     </section>
 
-    <section id="gebiet" class="section section-alt">
+    <section id="gebiet" class="section">
       <div class="wrap">
-        <h2>Einsatzgebiet</h2>
-        <p class="section-intro">Stuttgart und alle Stadtteile sowie die Umgebung (rund 50&nbsp;km), zum Beispiel:</p>
-        <ul class="orte">
-          <li>Stuttgart</li><li>Esslingen</li><li>Ludwigsburg</li><li>Böblingen</li><li>Sindelfingen</li>
-          <li>Leonberg</li><li>Fellbach</li><li>Waiblingen</li><li>Filderstadt</li>
-          <li>Leinfelden-Echterdingen</li><li>Ostfildern</li><li>Kornwestheim</li><li>Ditzingen</li>
-          <li>Gerlingen</li><li>Nürtingen</li><li>Tübingen</li><li>Reutlingen</li><li>Göppingen</li>
-        </ul>
-        <p class="gebiet-note">Transporte fahren wir auf Wunsch auch deutschlandweit.</p>
+        <h2>Wo ich fahre</h2>
+        <p class="gebiet-text">Ganz Stuttgart und rund 50&nbsp;km drumherum: Esslingen, Ludwigsburg, Böblingen,
+           Sindelfingen, Leonberg, Fellbach, Waiblingen, Filderstadt, Leinfelden-Echterdingen, Ostfildern,
+           Kornwestheim, Ditzingen, Gerlingen, Nürtingen, Tübingen, Reutlingen und Göppingen.
+           Transporte auch weiter weg.</p>
       </div>
     </section>
 
     <section id="faq" class="section">
       <div class="wrap">
-        <h2>Häufige Fragen</h2>
-        <details class="card faq-item">
-          <summary>Wie schnell bekomme ich einen Preis?</summary>
-          <p>Meist noch am selben Tag. Am schnellsten geht es per WhatsApp mit ein paar Fotos – dann kann der
-             Preis oft ohne Besichtigung genannt werden. Bei größeren Aufträgen kommen wir vorher vorbei.</p>
-        </details>
-        <details class="card faq-item">
-          <summary>Was kostet eine Entrümpelung?</summary>
-          <p>Das hängt vor allem von der Menge, der Art der Sachen und dem Zugang ab (Etage, Aufzug, Weg zum
-             Fahrzeug). Deshalb gibt es keinen Pauschalpreis pro Quadratmeter, sondern einen Festpreis für Ihren
-             konkreten Auftrag – Abtransport und Entsorgung sind darin enthalten.</p>
-        </details>
-        <details class="card faq-item">
-          <summary>Wie kurzfristig ist ein Umzug oder Transport möglich?</summary>
-          <p>Oft schon innerhalb weniger Tage, einzelne Transporte manchmal noch am selben Tag. Fragen Sie einfach
-             mit Ihrem Wunschtermin an – Sie bekommen eine ehrliche Antwort, was machbar ist.</p>
-        </details>
-        <details class="card faq-item">
-          <summary>Gibt es einen Preisrechner?</summary>
-          <p>Ja – für Umzüge und Transporte können Sie im <a href="preisrechner.html">Preisrechner</a> vorab eine
-             Preisspanne ausrechnen. Für Entrümpelungen schicken Sie am besten Fotos.</p>
-        </details>
-        <details class="card faq-item">
-          <summary>Was passiert mit meiner Anfrage?</summary>
-          <p>Das Formular öffnet nur WhatsApp bzw. Ihr E-Mail-Programm mit einer vorbereiteten Nachricht –
-             gesendet wird erst, wenn Sie selbst auf Senden tippen. Diese Website speichert nichts.
-             Details stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        </details>
+        <h2>Oft gefragt</h2>
+        <dl class="fragen">
+          <div>
+            <dt>Wie schnell bekomme ich einen Preis?</dt>
+            <dd>Meistens am selben Tag. Mit Fotos per WhatsApp geht es am schnellsten. Bei größeren
+                Aufträgen schaue ich mir das vorher vor Ort an.</dd>
+          </div>
+          <div>
+            <dt>Was kostet eine Entrümpelung?</dt>
+            <dd>Das hängt von der Menge, der Art der Sachen und vom Weg zum Auto ab (Etage, Aufzug).
+                Deshalb gibt es keinen Quadratmeterpreis, sondern einen festen Preis für Ihren Auftrag.</dd>
+          </div>
+          <div>
+            <dt>Wie kurzfristig geht es?</dt>
+            <dd>Umzüge oft innerhalb weniger Tage, einzelne Transporte manchmal noch am selben Tag.
+                Fragen Sie mit Ihrem Wunschtermin an, dann sage ich Ihnen ehrlich, ob es klappt.</dd>
+          </div>
+          <div>
+            <dt>Was passiert mit meinen Daten?</dt>
+            <dd>Das Formular öffnet nur WhatsApp oder Ihr Mailprogramm. Gesendet wird erst, wenn Sie selbst
+                auf Senden tippen. Diese Seite speichert nichts, mehr dazu in der
+                <a href="datenschutz.html">Datenschutzerklärung</a>.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -254,16 +226,17 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="brand-name">Gausdienstleistungen</p>
-        <p>Inhaber: Julian Gaus<br>
+        <p class="brand-name">Gaus</p>
+        <p>Gausdienstleistungen<br>
+           Inhaber: Julian Gaus<br>
            Engelboldstraße&nbsp;52<br>
            70569&nbsp;Stuttgart</p>
       </div>
       <div>
         <p><strong>Kontakt</strong></p>
         <p>
-          Telefon / WhatsApp:<br><a href="tel:+491626806273">+49&nbsp;162&nbsp;6806273</a><br>
-          E-Mail:<br><a href="mailto:gaus.julian6@gmail.com">gaus.julian6@gmail.com</a>
+          <a href="tel:+491626806273">0162&nbsp;680&nbsp;62&nbsp;73</a><br>
+          <a href="mailto:gaus.julian6@gmail.com">gaus.julian6@gmail.com</a>
         </p>
       </div>
       <div>
@@ -280,7 +253,6 @@
     </div>
   </footer>
 
-  <!-- Feste Leiste unten auf dem Handy: Anrufen / WhatsApp -->
   <nav class="mobile-bar" aria-label="Schnellkontakt">
     <a class="mobile-bar-call" href="tel:+491626806273">Anrufen</a>
     <a class="mobile-bar-wa" href="https://wa.me/491626806273?text=Hallo%20Julian%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener">WhatsApp</a>
