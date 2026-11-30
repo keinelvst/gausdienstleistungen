@@ -13,8 +13,8 @@
   // Fahrten, bei denen Start UND Ziel in der Region Stuttgart liegen
   // (rund 50 km Umkreis), werden häufig gefahren. Liegt eine Seite
   // weiter weg, erscheint unter dem Formular der Hinweis, dass die
-  // Strecke selten gefahren wird. Sonderfahrten sind davon ausgenommen –
-  // die fahren wir jederzeit.
+  // Strecke selten gefahren wird. Sonderfahrten und Umzüge sind davon
+  // ausgenommen – die fahren wir deutschlandweit.
   //
   // Die Erkennung läuft komplett lokal im Browser: zuerst über die
   // Postleitzahl (Anfangsziffern der PLZ-Gebiete rund um Stuttgart),
@@ -84,7 +84,7 @@
     function aktualisiere() {
       var vonStufe = stufeOrtEin(von.value);
       var nachStufe = stufeOrtEin(nach.value);
-      var zeigen = leistung.value !== "Sonderfahrt" &&
+      var zeigen = leistung.value !== "Sonderfahrt" && leistung.value !== "Umzug" &&
                    vonStufe !== "leer" && nachStufe !== "leer" &&
                    (vonStufe === "fern" || nachStufe === "fern");
       hinweis.hidden = !zeigen;

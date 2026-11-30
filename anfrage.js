@@ -24,7 +24,7 @@
     "Umzug": {
       param: "umzug",
       titel: "Umzug in Stuttgart.",
-      sub: "Ihr Ansprechpartner ist Julian Gaus. Wir tragen, laden und fahren, auch kurzfristig. Schreiben Sie uns kurz, " +
+      sub: "Ihr Ansprechpartner ist Julian Gaus. Wir tragen, laden und fahren, in der Region und deutschlandweit. Schreiben Sie uns kurz, " +
            "was umzieht, und Sie bekommen meistens noch am selben Tag einen festen Preis.",
       vonLabel: "Von (PLZ / Ort)",
       nach: true,
