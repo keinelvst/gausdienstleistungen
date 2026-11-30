@@ -357,6 +357,97 @@ textarea { resize: vertical; }
 
 .zurueck { display: inline-block; margin-bottom: 18px; }
 
+/* ── Startseite: Ergänzungen ─────────────────────────────── */
+
+a.brand { color: #fff; text-decoration: none; }
+a.brand:hover { color: #fff; }
+
+.hero-back { color: #fff; opacity: 0.85; font-size: 0.92rem; }
+.hero-back:hover { color: #ffd9b3; }
+
+.trust {
+  list-style: none;
+  padding: 0;
+  margin: 1.6em 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 0.95rem;
+}
+.trust li { margin: 0; padding-left: 26px; position: relative; opacity: 0.95; }
+.trust li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.service { display: flex; flex-direction: column; }
+.service ul { margin-bottom: 1.2em; }
+.service-link {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+.service-link:hover { color: #c4661a; text-decoration: underline; }
+
+.btn-outline {
+  background: #fff;
+  color: var(--brand);
+  border: 2px solid var(--line);
+  margin-top: 10px;
+}
+.btn-outline:hover { border-color: var(--brand); color: var(--brand-deep); }
+
+.orte {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.orte li {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.92rem;
+}
+.gebiet-note { color: var(--ink-soft); }
+
+/* Feste Kontaktleiste unten auf dem Handy */
+.mobile-bar { display: none; }
+
+@media (max-width: 760px) {
+  .mobile-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    box-shadow: 0 -2px 12px rgba(16, 35, 48, 0.18);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--brand-deep);
+  }
+  .mobile-bar a {
+    flex: 1;
+    text-align: center;
+    padding: 15px 10px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+  .mobile-bar-call { background: var(--brand-deep); }
+  .mobile-bar-wa { background: var(--wa); }
+  body:has(.mobile-bar) { padding-bottom: 56px; }
+}
+
 /* ── Kleine Bildschirme ──────────────────────────────────── */
 
 @media (max-width: 560px) {
