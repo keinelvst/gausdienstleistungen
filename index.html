@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0e10">
   <title>Umzug, Entrümpelung &amp; Transport in Stuttgart – Gausdienstleistungen</title>
   <meta name="description" content="Umzüge, Entrümpelungen und Transporte in Stuttgart, Umzüge auch deutschlandweit. Persönlich, kurzfristig und zum Festpreis. Jetzt per WhatsApp oder Telefon unverbindlich anfragen.">
   <link rel="canonical" href="https://keinelvst.github.io/gausdienstleistungen/">
@@ -13,6 +14,7 @@
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230e3a53'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Arial,sans-serif'%20font-size='19'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -61,10 +63,11 @@
 
   <section class="hero">
     <div class="wrap">
-      <!-- FOTO: Sobald es ein echtes Foto gibt (Transporter, Sie bei der Arbeit),
-           Datei als bilder/hero.jpg ablegen, bei der nächsten Zeile class="hero-grid mit-foto"
-           setzen und den auskommentierten <figure>-Block unten aktivieren. -->
-      <div class="hero-grid">
+      <!-- FOTO: Sobald es ein echtes Foto gibt (Transporter, Team bei der Arbeit), kann es die
+           Zeichnung ersetzen: Datei als bilder/hero.jpg ablegen und den <figure>-Block unten durch
+           <figure class="hero-foto"><img src="bilder/hero.jpg" alt="…" width="800" height="600"></figure>
+           ersetzen. -->
+      <div class="hero-grid mit-foto">
         <div>
           <p class="kicker">Aus Stuttgart, auch deutschlandweit</p>
           <!-- Überschrift und Text werden je nach Werbeanzeige angepasst:
@@ -77,11 +80,29 @@
             <a class="btn btn-line" href="tel:+491626806273">Anrufen: 0162&nbsp;680&nbsp;62&nbsp;73</a>
           </div>
         </div>
-        <!--
-        <figure class="hero-foto">
-          <img src="bilder/hero.jpg" alt="Transporter von Gausdienstleistungen" width="800" height="600">
+        <figure class="hero-illu" aria-hidden="true">
+          <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="55%" r="50%">
+                <stop offset="0" stop-color="#d4ab62" stop-opacity="0.16"/>
+                <stop offset="1" stop-color="#d4ab62" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="280" cy="180" rx="280" ry="150" fill="url(#glow)"/>
+            <line x1="0" y1="290" x2="560" y2="290" class="v-road"/>
+            <rect x="28" y="64" width="318" height="186" rx="14" class="v-stroke"/>
+            <path d="M346 116 h88 q22 0 36 20 l44 62 q10 14 10 30 v22 q0 12 -12 12 h-166 z" class="v-stroke"/>
+            <path d="M364 132 h64 q12 0 20 11 l32 47 h-116 z" class="v-stroke v-thin"/>
+            <line x1="28" y1="232" x2="524" y2="232" class="v-stroke v-thin"/>
+            <line x1="432" y1="196" x2="432" y2="214" class="v-stroke v-thin"/>
+            <rect x="504" y="210" width="16" height="10" rx="3" class="v-gold"/>
+            <text x="60" y="150" class="v-brand">Gaus</text>
+            <text x="62" y="186" class="v-tag">UMZUG · ENTRÜMPELUNG · TRANSPORT</text>
+            <text x="62" y="212" class="v-tel">0162 680 62 73</text>
+            <circle cx="124" cy="254" r="34" class="v-wheel"/><circle cx="124" cy="254" r="9" class="v-gold"/>
+            <circle cx="428" cy="254" r="34" class="v-wheel"/><circle cx="428" cy="254" r="9" class="v-gold"/>
+          </svg>
         </figure>
-        -->
       </div>
     </div>
   </section>
