@@ -9,6 +9,7 @@
      …/?leistung=umzug
      …/?leistung=entruempelung
      …/?leistung=transport
+     …/?strecke=berlin        (regelmäßige Strecke Stuttgart – Berlin)
    Überschrift, Untertitel und Formular werden dann passend vorbelegt.
    Weitere Parameter (z. B. gclid oder utm_… von Google/Meta) stören nicht. */
 
@@ -94,12 +95,37 @@
     passeFormularAn();
   }
 
-  // ── Anzeigen-Parameter (?leistung=…) ─────────────────────────────
+  // Regelmäßige Strecken: Button „… anfragen“ und Anzeigen-Link ?strecke=…
+  var STRECKEN = {
+    "berlin": {
+      von: "Stuttgart",
+      nach: "Berlin",
+      titel: "Stuttgart ⇄ Berlin.",
+      sub: "Zwischen Stuttgart und Berlin sind wir regelmäßig unterwegs, deshalb sind hier günstigere " +
+           "Preise möglich. Ob Umzug oder einzelne Möbel: Schreiben Sie uns kurz, was mitfahren soll."
+    }
+  };
+
+  function setzeStrecke(von, nach) {
+    $("a-von").value = von;
+    $("a-nach").value = nach;
+    if (!$("a-leistung").value) waehleLeistung("Transport");
+    $("feld-nach").hidden = false;
+  }
+
+  // ── Anzeigen-Parameter (?leistung=… / ?strecke=…) ────────────────
   function wendeUrlParameterAn() {
-    var wert;
+    var wert, strecke;
     try {
-      wert = new URLSearchParams(window.location.search).get("leistung");
+      var params = new URLSearchParams(window.location.search);
+      wert = params.get("leistung");
+      strecke = STRECKEN[(params.get("strecke") || "").toLowerCase()];
     } catch (e) { return; }
+    if (strecke) {
+      $("hero-titel").textContent = strecke.titel;
+      $("hero-sub").textContent = strecke.sub;
+      setzeStrecke(strecke.von, strecke.nach);
+    }
     if (!wert) return;
     wert = wert.toLowerCase();
     Object.keys(LEISTUNGEN).forEach(function (name) {
@@ -179,6 +205,13 @@
     // „… anfragen →“-Links in den Leistungskarten wählen die Leistung vor.
     document.querySelectorAll("[data-leistung]").forEach(function (a) {
       a.addEventListener("click", function () { waehleLeistung(a.getAttribute("data-leistung")); });
+    });
+
+    // „Stuttgart – Berlin anfragen“ füllt die Strecke vor.
+    document.querySelectorAll("[data-strecke-von]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        setzeStrecke(a.getAttribute("data-strecke-von"), a.getAttribute("data-strecke-nach"));
+      });
     });
   }
 

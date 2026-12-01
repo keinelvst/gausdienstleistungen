@@ -48,6 +48,12 @@
   // Bevorzugt die genaue Prüfung über die PLZ-Koordinaten des Preisrechners
   // (Umkreis KONFIG.regionRadiusKm um das Depot); die Listen oben dienen als
   // Reserve, falls der Ort dort nicht gefunden wird.
+  // Regelmäßige Strecke Stuttgart – Berlin: Orte im Umkreis von BERLIN.radiusKm
+  // um Berlin gelten als „berlin“. Dort erscheint statt der Warnung ein
+  // Hinweis, dass günstigere Preise möglich sind.
+  var BERLIN = { lat: 52.52, lon: 13.405, radiusKm: 35 };
+  var BERLIN_PLZ_PRAEFIXE = ["10", "12", "13"];
+
   function stufeOrtEin(text) {
     var t = String(text).trim();
     if (t.length < 2) return "leer";
@@ -56,11 +62,17 @@
       var koordinaten = window.GausRechner.intern.findeOrt(t);
       if (koordinaten) {
         var km = window.GausRechner.intern.luftlinieKm(KONFIG.depot, koordinaten);
-        return km <= KONFIG.regionRadiusKm ? "region" : "fern";
+        if (km <= KONFIG.regionRadiusKm) return "region";
+        var kmBerlin = window.GausRechner.intern.luftlinieKm(BERLIN, koordinaten);
+        return kmBerlin <= BERLIN.radiusKm ? "berlin" : "fern";
       }
     }
 
     var plz = t.match(/\b(\d{5})\b/);
+    if (plz && BERLIN_PLZ_PRAEFIXE.some(function (p) { return plz[1].indexOf(p) === 0; })) {
+      return "berlin";
+    }
+    if (/\bberlin\b/.test(normalisiereOrt(t))) return "berlin";
     if (plz) {
       var inRegion = REGION_PLZ_PRAEFIXE.some(function (p) {
         return plz[1].indexOf(p) === 0;
@@ -81,13 +93,19 @@
     var nach = document.getElementById("f-nach");
     if (!hinweis || !leistung || !von || !nach) return;
 
+    var berlinHinweis = document.getElementById("strecken-berlin");
+
     function aktualisiere() {
       var vonStufe = stufeOrtEin(von.value);
       var nachStufe = stufeOrtEin(nach.value);
-      var zeigen = leistung.value !== "Sonderfahrt" && leistung.value !== "Umzug" &&
+      var berlinStrecke = (vonStufe === "region" && nachStufe === "berlin") ||
+                          (vonStufe === "berlin" && nachStufe === "region");
+      var zeigen = !berlinStrecke &&
+                   leistung.value !== "Sonderfahrt" && leistung.value !== "Umzug" &&
                    vonStufe !== "leer" && nachStufe !== "leer" &&
-                   (vonStufe === "fern" || nachStufe === "fern");
+                   (vonStufe !== "region" || nachStufe !== "region");
       hinweis.hidden = !zeigen;
+      if (berlinHinweis) berlinHinweis.hidden = !berlinStrecke;
     }
 
     leistung.addEventListener("change", aktualisiere);
