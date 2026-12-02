@@ -1,4 +1,4 @@
-/* Gausdienstleistungen – Anfrageformular der Startseite
+/* Gaus Dienstleistungen – Anfrageformular der Startseite
    Baut aus den Feldern eine fertige Nachricht und öffnet WhatsApp (wa.me)
    oder das E-Mail-Programm (mailto). Es werden keine Daten an diese Website
    oder Dritte übertragen – gesendet wird erst, wenn der Besucher selbst
