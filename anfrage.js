@@ -17,7 +17,7 @@
   "use strict";
 
   var WHATSAPP_NUMMER = "491626806273";
-  var EMAIL = "gaus.julian6@gmail.com";
+  var EMAIL = "gaus@gausdienstleistungen.de";
 
   // Texte je Leistung: Überschrift für Anzeigen-Links, Feldbeschriftung,
   // Auswahl für „Umfang“.
