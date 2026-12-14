@@ -192,6 +192,7 @@
       ev.preventDefault();
       if (!pruefe()) return;
       var text = baueNachricht();
+      document.dispatchEvent(new CustomEvent("gaus:handoff", {detail: kanal === "email" ? "email" : "whatsapp"}));
       if (kanal === "email") {
         var betreff = "Anfrage: " + $("a-leistung").value + " – " + $("a-von").value.trim();
         window.location.href = "mailto:" + EMAIL +
@@ -227,4 +228,74 @@
     passeFormularAn();
     wendeUrlParameterAn();
   });
+})();
+
+/* Freiwillige Werbemessung auf der Startseite */
+(function () {
+  const key = "gaus-ads-v1";
+  let active = false;
+  function read() {
+    try {
+      const choice = JSON.parse(localStorage.getItem(key));
+      return choice && choice.until > Date.now() ? choice.allow : null;
+    } catch { return null; }
+  }
+  const panel = document.createElement("dialog");
+  panel.style.cssText = "position:fixed;inset:auto 0 1rem;margin:auto;z-index:2147483647;width:min(94vw,540px);max-height:85dvh;overflow:auto;box-sizing:border-box;border:1px solid #aa905e;border-radius:14px;background:#141518;color:#fff;padding:22px;font:16px/1.45 system-ui;box-shadow:0 6px 40px #0006";
+  panel.setAttribute("aria-label","Werbemessung");
+  panel.innerHTML = '<strong>Werbemessung erlauben?</strong><p style="color:white;margin:12px 0">Mit Ihrer Zustimmung nutzt diese Seite den OpenAI Pixel und Cookies, um Seitenaufrufe und Kontaktklicks ChatGPT-Anzeigen zuzuordnen. OpenAI kann dabei erkannte Kontaktdaten wie E-Mail und Telefon als Hashwerte abgleichen. Ohne Zustimmung bleibt die Website vollständig nutzbar. Widerruf jederzeit unter „Werbemessung“ im Seitenfuß. <a style="color:#ebc987;text-decoration:underline" href="datenschutz.html#werbung">Details</a></p>';
+  document.body.append(panel);
+  function enable() {
+    if (active) return;
+    active = true;
+    const q = function () { q.q.push(arguments); };
+    q.q = [];
+    window.oaiq = q;
+    q("consent", true);
+    q("init", {pixelId:"7XqzMVNzWTfXRDa75vn6qV"});
+    q("measure","page_viewed",{type:"contents",contents:[{id:"home",name:"Startseite",content_type:"page"}]});
+    const sdk = document.createElement("script");
+    sdk.async = true;
+    sdk.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
+    document.head.append(sdk);
+  }
+  function stop() {
+    if (!active) return;
+    active = false;
+    try { window.oaiq("consent",false); } finally { location.reload(); }
+  }
+  function choose(allow) {
+    try { localStorage.setItem(key,JSON.stringify({allow,until:Date.now()+15552000000})); } catch {}
+    panel.close();
+    if (allow) enable(); else stop();
+  }
+  for (const allow of [false,true]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText = "cursor:pointer;padding:12px 16px;margin:4px;border:0;border-radius:7px;background:#e6c788;color:#171717;font:600 15px system-ui";
+    b.textContent = allow ? "Erlauben" : "Ablehnen";
+    b.onclick = () => choose(allow);
+    panel.append(b);
+  }
+  const settings = document.createElement("button");
+  settings.type = "button";
+  settings.textContent = "Werbemessung";
+  settings.style.cssText = "cursor:pointer;background:transparent;color:inherit;font:inherit;border:none;text-decoration:underline;padding:8px";
+  settings.onclick = () => { if (!panel.open) panel.showModal(); };
+  (document.querySelector("footer a[href='datenschutz.html']") || document.querySelector("footer") || document.body.lastElementChild).after(settings);
+  function measure(name) {
+    if (active) window.oaiq("measure","custom",{type:"custom"},{custom_event_name:name});
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    if (a.protocol === "tel:") measure("phone_click");
+    else if (a.protocol === "mailto:") measure("email_click");
+    else if (a.hostname === "wa.me") measure("whatsapp_click");
+  });
+  document.addEventListener("gaus:handoff",e => measure(e.detail === "email" ? "form_email_open" : "form_whatsapp_open"));
+  window.addEventListener("storage",e => { if (e.key === key && read() !== true) stop(); });
+  const choice = read();
+  if (choice === true) enable();
+  else if (choice !== false) panel.showModal();
 })();
