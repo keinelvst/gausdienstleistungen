@@ -89,6 +89,9 @@
     this.el = el;
     this.d = { leistung: "", von: "", nach: "", umfang: "", wann: "", datum: "", details: "", name: "" };
     this.schritt = 1;
+    // Optional vorbelegte Strecke (z. B. Seite „Berlin → Stuttgart“)
+    if (el.getAttribute("data-von")) this.d.von = el.getAttribute("data-von");
+    if (el.getAttribute("data-nach")) this.d.nach = el.getAttribute("data-nach");
     var preset = el.getAttribute("data-leistung");
     if (preset && LEISTUNGEN[preset]) this.setzeLeistung(preset, true);
     else this.zeige();

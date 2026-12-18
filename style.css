@@ -541,3 +541,42 @@ textarea { resize: vertical; }
 .einwilligung-knoepfe .btn { flex: 1; min-width: 140px; width: auto; }
 .einwilligung-link { background: none; border: 0; padding: 0; color: #fff; font: inherit; font-size: inherit; cursor: pointer; }
 .einwilligung-link:hover { color: var(--green); }
+
+/* ── SEO-Bausteine: Preistabellen, Kurzprofil, Pfad, Ratgeber ── */
+
+.zwei-spalten.oben { align-items: start; }
+.preistabelle, .profiltabelle { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(10, 22, 32, 0.05); margin: 0 0 14px; }
+.preistabelle caption { text-align: left; font-family: var(--head); font-weight: 500; color: var(--ink); font-size: 1.05rem; padding: 0 0 10px; }
+.preistabelle th, .preistabelle td, .profiltabelle th, .profiltabelle td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 0.95rem; }
+.preistabelle thead th { background: var(--ink); color: #fff; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.04em; }
+.preistabelle tbody th, .profiltabelle th { font-weight: 500; color: var(--ink); }
+.preistabelle td { font-weight: 600; color: var(--green-text); white-space: nowrap; }
+.preistabelle tr:last-child th, .preistabelle tr:last-child td, .profiltabelle tr:last-child th, .profiltabelle tr:last-child td { border-bottom: 0; }
+.profiltabelle td { overflow-wrap: anywhere; }
+.profiltabelle th { width: 34%; background: var(--bg-alt); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.section-alt .profiltabelle th { background: #fafafa; }
+.preis-fuss { font-size: 0.85rem; color: var(--muted); margin: 0 0 20px; }
+.pfad { font-size: 0.85rem; margin: 0 0 18px; color: rgba(255, 255, 255, 0.7); }
+.pfad a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+.pfad a:hover { color: var(--green); }
+.pfad span[aria-current] { color: #fff; }
+.antwort { background: var(--green-soft); border-left: 3px solid var(--green); border-radius: var(--radius); padding: 18px 22px; color: var(--ink); }
+.artikel-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; }
+.artikel { max-width: 780px; }
+.artikel h2 { font-size: 1.6rem; margin-top: 1.6em; }
+.artikel h3 { font-size: 1.15rem; margin-top: 1.3em; }
+.artikel .preistabelle { margin-top: 6px; }
+.artikel .faq { margin-top: 10px; }
+.artikel-seite { position: sticky; top: 110px; display: grid; gap: 18px; }
+.seitenkarte { background: var(--bg-alt); border-radius: var(--radius); padding: 24px; border-top: 3px solid var(--green); }
+.seitenkarte .btn { margin-top: 10px; }
+.linkliste { list-style: none; padding: 0; margin: 0; }
+.linkliste li { padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.karten-text h3 a { color: var(--ink); text-decoration: none; }
+.karten-text h3 a:hover { color: var(--green-text); }
+@media (max-width: 1000px) { .artikel-grid { grid-template-columns: 1fr; } .artikel-seite { position: static; } }
+@media (max-width: 600px) {
+  .preistabelle td { white-space: normal; }
+  .preistabelle th, .preistabelle td, .profiltabelle th, .profiltabelle td { padding: 11px 12px; }
+  .profiltabelle th { width: 38%; }
+}
