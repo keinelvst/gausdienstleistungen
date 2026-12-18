@@ -70,6 +70,35 @@
   };
   var WANN = ["So schnell wie möglich", "In den nächsten 2 Wochen", "In 1–2 Monaten", "Fester Termin"];
 
+  // ── Englische Fassung (Seiten mit <html lang="en">) ─────────────
+  var EN = /^en/i.test(document.documentElement.getAttribute("lang") || "");
+  function t(de, en) { return EN ? en : de; }
+  var EN_LEISTUNG = {
+    "Umzug": { label: "Move", wo: "Where are you moving from and to?",
+      umfang: ["1 room / shared flat room", "2 rooms", "3 rooms", "4 rooms or more", "Office / business", "Just a few pieces of furniture"],
+      details: "e.g. 3rd floor without lift, sofa, washing machine, about 20 boxes, dismantle furniture" },
+    "Entrümpelung": { label: "Clearance / junk removal", wo: "Where should we clear out?",
+      umfang: ["Basement or attic", "Garage", "Apartment", "House", "Complete household clearance", "Single items"],
+      details: "e.g. basement about 15 m², lots of wood and boxes, access via stairs" },
+    "Transport": { label: "Transport", wo: "Where should it go from and to?",
+      umfang: ["A single item", "Several pieces of furniture", "A full van", "Pick up a marketplace purchase"],
+      details: "e.g. 3-seater sofa, pick-up 2nd floor with lift" },
+    "Stuttgart ⇄ Berlin": { label: "Stuttgart ⇄ Berlin", wo: "Where are you moving from and to?",
+      umfang: ["Single pieces of furniture", "Furniture and boxes", "Whole apartment", "Not sure yet"],
+      details: "e.g. sofa, bed and 10 boxes, flexible date" },
+    "Etwas anderes": { label: "Something else", wo: "Where is the job?",
+      umfang: ["Small (under 1 hour)", "Medium (half a day)", "Large (full day)", "Not sure yet"],
+      details: "Briefly describe what you need" }
+  };
+  if (EN) {
+    Object.keys(EN_LEISTUNG).forEach(function (k) {
+      var e = EN_LEISTUNG[k], c = LEISTUNGEN[k];
+      c.wo = e.wo; c.umfang = e.umfang; c.details = e.details;
+    });
+    WANN = ["As soon as possible", "Within the next 2 weeks", "In 1–2 months", "Specific date"];
+  }
+  function anzeige(name) { return EN && EN_LEISTUNG[name] ? EN_LEISTUNG[name].label : name; }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -109,61 +138,61 @@
 
   Wizard.prototype.rahmen = function (inhalt, mitZurueck, weiter) {
     var p = Math.round((this.schritt / SCHRITTE) * 100);
-    return '<div class="wz-kopf"><span>Schritt <b>' + this.schritt + "</b> von " + SCHRITTE + "</span>" +
-           "<span>Dauert ca. 1 Minute</span></div>" +
+    return '<div class="wz-kopf"><span>' + t("Schritt", "Step") + ' <b>' + this.schritt + "</b> " + t("von", "of") + " " + SCHRITTE + "</span>" +
+           "<span>" + t("Dauert ca. 1 Minute", "Takes about 1 minute") + "</span></div>" +
            '<div class="wz-balken"><span style="width:' + p + '%"></span></div>' + inhalt +
            (mitZurueck || weiter
              ? '<div class="wz-fuss">' +
-               (mitZurueck ? '<button type="button" class="wz-zurueck" data-zurueck>← Zurück</button>' : "<span></span>") +
+               (mitZurueck ? '<button type="button" class="wz-zurueck" data-zurueck>← ' + t("Zurück", "Back") + '</button>' : "<span></span>") +
                (weiter ? '<button type="button" class="btn btn-gruen wz-weiter" data-weiter>' + weiter + "</button>" : "") +
                "</div>"
              : "");
   };
 
-  Wizard.prototype.kacheln = function (frage, optionen, wert, attr) {
+  Wizard.prototype.kacheln = function (frage, optionen, wert, attr, zeigeAls) {
     return '<p class="wz-frage">' + esc(frage) + '</p><div class="wz-kacheln" role="group" aria-label="' + esc(frage) + '">' +
       optionen.map(function (o) {
-        return '<button type="button" class="wz-kachel' + (o === wert ? " gewaehlt" : "") + '" ' + attr + '="' + esc(o) + '">' + esc(o) + "</button>";
+        return '<button type="button" class="wz-kachel' + (o === wert ? " gewaehlt" : "") + '" ' + attr + '="' + esc(o) + '">' + esc(zeigeAls ? zeigeAls(o) : o) + "</button>";
       }).join("") + "</div>";
   };
 
   Wizard.prototype.zeige = function () {
     var s = this.schritt, d = this.d, cfg = LEISTUNGEN[d.leistung] || LEISTUNGEN["Etwas anderes"], html = "";
     if (s === 1) {
-      html = this.rahmen(this.kacheln("Was möchten Sie umsetzen?", Object.keys(LEISTUNGEN), d.leistung, "data-leistung-wahl"), false, "");
+      html = this.rahmen(this.kacheln(t("Was möchten Sie umsetzen?", "What do you need?"), Object.keys(LEISTUNGEN), d.leistung, "data-leistung-wahl", anzeige), false, "");
     } else if (s === 2) {
-      var felder = '<div class="wz-feld"><label for="' + this.id("von") + '">' + (cfg.nach ? "Von (PLZ / Ort)" : "PLZ / Ort") + "</label>" +
-        '<input type="text" id="' + this.id("von") + '" data-feld="von" value="' + esc(d.von) + '" placeholder="z. B. 70569 Stuttgart" autocomplete="postal-code"></div>';
+      var felder = '<div class="wz-feld"><label for="' + this.id("von") + '">' + (cfg.nach ? t("Von (PLZ / Ort)", "From (postcode / town)") : t("PLZ / Ort", "Postcode / town")) + "</label>" +
+        '<input type="text" id="' + this.id("von") + '" data-feld="von" value="' + esc(d.von) + '" placeholder="' + t("z. B. 70569 Stuttgart", "e.g. 70569 Stuttgart") + '" autocomplete="postal-code"></div>';
       if (cfg.nach) {
-        felder += '<div class="wz-feld"><label for="' + this.id("nach") + '">Nach (PLZ / Ort)</label>' +
-          '<input type="text" id="' + this.id("nach") + '" data-feld="nach" value="' + esc(d.nach) + '" placeholder="z. B. 10115 Berlin"></div>';
+        felder += '<div class="wz-feld"><label for="' + this.id("nach") + '">' + t("Nach (PLZ / Ort)", "To (postcode / town)") + '</label>' +
+          '<input type="text" id="' + this.id("nach") + '" data-feld="nach" value="' + esc(d.nach) + '" placeholder="' + t("z. B. 10115 Berlin", "e.g. 10115 Berlin") + '"></div>';
       }
-      html = this.rahmen('<p class="wz-frage">' + esc(cfg.wo) + "</p>" + felder + '<p class="wz-fehler" data-fehler hidden></p>', true, "Weiter");
+      html = this.rahmen('<p class="wz-frage">' + esc(cfg.wo) + "</p>" + felder + '<p class="wz-fehler" data-fehler hidden></p>', true, t("Weiter", "Next"));
     } else if (s === 3) {
-      html = this.rahmen(this.kacheln("Wie viel ist es ungefähr?", cfg.umfang, d.umfang, "data-umfang"), true, "");
+      html = this.rahmen(this.kacheln(t("Wie viel ist es ungefähr?", "Roughly how much is it?"), cfg.umfang, d.umfang, "data-umfang"), true, "");
     } else if (s === 4) {
-      var datum = d.wann === "Fester Termin"
-        ? '<div class="wz-feld" style="margin-top:14px"><label for="' + this.id("datum") + '">Datum</label>' +
+      var datum = d.wann === WANN[3]
+        ? '<div class="wz-feld" style="margin-top:14px"><label for="' + this.id("datum") + '">' + t("Datum", "Date") + '</label>' +
           '<input type="date" id="' + this.id("datum") + '" data-feld="datum" min="' + heuteIso() + '" value="' + esc(d.datum) + '"></div>'
         : "";
-      html = this.rahmen(this.kacheln("Wann soll es losgehen?", WANN, d.wann, "data-wann") + datum +
-        '<p class="wz-fehler" data-fehler hidden></p>', true, d.wann === "Fester Termin" ? "Weiter" : "");
+      html = this.rahmen(this.kacheln(t("Wann soll es losgehen?", "When should it happen?"), WANN, d.wann, "data-wann") + datum +
+        '<p class="wz-fehler" data-fehler hidden></p>', true, d.wann === WANN[3] ? t("Weiter", "Next") : "");
     } else if (s === 5) {
-      html = this.rahmen('<p class="wz-frage">Gibt es noch etwas, das wir wissen sollten?</p>' +
+      html = this.rahmen('<p class="wz-frage">' + t("Gibt es noch etwas, das wir wissen sollten?", "Anything else we should know?") + '</p>' +
         '<div class="wz-feld"><label for="' + this.id("details") + '">Details <span style="font-weight:400;color:var(--muted)">(optional)</span></label>' +
         '<textarea id="' + this.id("details") + '" data-feld="details" rows="3" placeholder="' + esc(cfg.details) + '">' + esc(d.details) + "</textarea></div>" +
-        '<div class="wz-feld"><label for="' + this.id("name") + '">Ihr Name <span style="font-weight:400;color:var(--muted)">(optional)</span></label>' +
-        '<input type="text" id="' + this.id("name") + '" data-feld="name" autocomplete="name" value="' + esc(d.name) + '"></div>', true, "Weiter");
+        '<div class="wz-feld"><label for="' + this.id("name") + '">' + t("Ihr Name", "Your name") + ' <span style="font-weight:400;color:var(--muted)">(optional)</span></label>' +
+        '<input type="text" id="' + this.id("name") + '" data-feld="name" autocomplete="name" value="' + esc(d.name) + '"></div>', true, t("Weiter", "Next"));
     } else {
-      var zeilen = [["Leistung", d.leistung], [cfg.nach ? "Von" : "Ort", d.von]];
-      if (cfg.nach) zeilen.push(["Nach", d.nach]);
-      zeilen.push(["Umfang", d.umfang], ["Wann", d.wann === "Fester Termin" && d.datum ? fmtDatum(d.datum) : d.wann]);
+      var zeilen = [[t("Leistung", "Service"), anzeige(d.leistung)], [cfg.nach ? t("Von", "From") : t("Ort", "Location"), d.von]];
+      if (cfg.nach) zeilen.push([t("Nach", "To"), d.nach]);
+      zeilen.push([t("Umfang", "Size"), d.umfang], [t("Wann", "When"), d.wann === WANN[3] && d.datum ? fmtDatum(d.datum) : d.wann]);
       if (d.name) zeilen.push(["Name", d.name]);
-      html = this.rahmen('<p class="wz-frage">Fast geschafft – so geht Ihre Anfrage raus:</p><ul class="wz-liste">' +
+      html = this.rahmen('<p class="wz-frage">' + t("Fast geschafft – so geht Ihre Anfrage raus:", "Almost done – this is your request:") + '</p><ul class="wz-liste">' +
         zeilen.map(function (z) { return "<li><span>" + esc(z[0]) + "</span><span>" + esc(z[1]) + "</span></li>"; }).join("") + "</ul>" +
-        '<button type="button" class="btn btn-wa btn-block" data-senden="whatsapp">' + WA_ICON + "Per WhatsApp senden</button>" +
-        '<button type="button" class="btn btn-outline btn-block" data-senden="email">Per E-Mail senden</button>' +
-        '<p class="wz-tipp">Tipp: Hängen Sie in WhatsApp gleich ein paar Fotos an – dann wird der Preis genauer.</p>', true, "");
+        '<button type="button" class="btn btn-wa btn-block" data-senden="whatsapp">' + WA_ICON + t("Per WhatsApp senden", "Send via WhatsApp") + "</button>" +
+        '<button type="button" class="btn btn-outline btn-block" data-senden="email">' + t("Per E-Mail senden", "Send via email") + '</button>' +
+        '<p class="wz-tipp">' + t("Tipp: Hängen Sie in WhatsApp gleich ein paar Fotos an – dann wird der Preis genauer.", "Tip: attach a few photos in WhatsApp – the price will be more accurate.") + '</p>', true, "");
     }
     this.el.innerHTML = html;
     this.binde();
@@ -188,10 +217,10 @@
     this.leseFelder();
     var cfg = LEISTUNGEN[this.d.leistung] || LEISTUNGEN["Etwas anderes"];
     if (this.schritt === 2) {
-      if (!this.d.von) return this.fehler("Bitte geben Sie Postleitzahl oder Ort an.");
-      if (cfg.nach && !this.d.nach) return this.fehler("Bitte geben Sie auch das Ziel an.");
+      if (!this.d.von) return this.fehler(t("Bitte geben Sie Postleitzahl oder Ort an.", "Please enter a postcode or town."));
+      if (cfg.nach && !this.d.nach) return this.fehler(t("Bitte geben Sie auch das Ziel an.", "Please enter the destination as well."));
     }
-    if (this.schritt === 4 && this.d.wann === "Fester Termin" && !this.d.datum) return this.fehler("Bitte wählen Sie ein Datum.");
+    if (this.schritt === 4 && this.d.wann === WANN[3] && !this.d.datum) return this.fehler(t("Bitte wählen Sie ein Datum.", "Please choose a date."));
     this.schritt = Math.min(SCHRITTE, this.schritt + 1);
     this.zeige();
     this.fokus();
@@ -204,11 +233,11 @@
 
   Wizard.prototype.nachricht = function () {
     var d = this.d, cfg = LEISTUNGEN[d.leistung] || {};
-    var z = ["Hallo Julian, ich habe eine Anfrage:", "", "Leistung: " + d.leistung];
-    z.push((cfg.nach ? "Von: " : "Ort: ") + d.von);
-    if (cfg.nach && d.nach) z.push("Nach: " + d.nach);
-    if (d.umfang) z.push("Umfang: " + d.umfang);
-    if (d.wann) z.push("Wann: " + (d.wann === "Fester Termin" && d.datum ? fmtDatum(d.datum) : d.wann));
+    var z = [t("Hallo Julian, ich habe eine Anfrage:", "Hello Julian, I have a request:"), "", t("Leistung: ", "Service: ") + anzeige(d.leistung)];
+    z.push((cfg.nach ? t("Von: ", "From: ") : t("Ort: ", "Location: ")) + d.von);
+    if (cfg.nach && d.nach) z.push(t("Nach: ", "To: ") + d.nach);
+    if (d.umfang) z.push(t("Umfang: ", "Size: ") + d.umfang);
+    if (d.wann) z.push(t("Wann: ", "When: ") + (d.wann === WANN[3] && d.datum ? fmtDatum(d.datum) : d.wann));
     if (d.name) z.push("Name: " + d.name);
     if (d.details) { z.push(""); z.push("Details: " + d.details); }
     return z.join("\n");
@@ -229,7 +258,7 @@
     this.el.querySelectorAll("[data-wann]").forEach(function (b) {
       b.addEventListener("click", function () {
         self.d.wann = b.getAttribute("data-wann");
-        if (self.d.wann === "Fester Termin") { self.zeige(); var f = self.el.querySelector('[data-feld="datum"]'); if (f) f.focus(); }
+        if (self.d.wann === WANN[3]) { self.zeige(); var f = self.el.querySelector('[data-feld="datum"]'); if (f) f.focus(); }
         else { self.d.datum = ""; self.schritt = 5; self.zeige(); self.fokus(); }
       });
     });
@@ -246,7 +275,7 @@
         // Für die freiwillige Werbemessung (werbemessung.js) – zählt nur, wenn eingewilligt wurde.
         document.dispatchEvent(new CustomEvent("gaus:handoff", { detail: b.getAttribute("data-senden") === "email" ? "email" : "whatsapp" }));
         if (b.getAttribute("data-senden") === "email") {
-          var betreff = "Anfrage: " + self.d.leistung + " – " + self.d.von;
+          var betreff = t("Anfrage: ", "Request: ") + anzeige(self.d.leistung) + " – " + self.d.von;
           window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
         } else {
           window.open("https://wa.me/" + WHATSAPP_NUMMER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
