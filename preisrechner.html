@@ -3,167 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0d0e10">
-  <title>Preisrechner – Gausdienstleistungen Stuttgart</title>
-  <meta name="description" content="Sonderfahrten, Umzüge und Beiladungen – deutschlandweit ab Stuttgart. Persönlich, kurzfristig, zum fairen Festpreis. Jetzt unverbindlich per WhatsApp oder Telefon anfragen.">
+  <meta name="theme-color" content="#0a1620">
+  <title>Preisrechner für Umzug &amp; Transport – Gausdienstleistungen</title>
+  <meta name="description" content="Preisrechner für Umzüge, Transporte und Beiladungen ab Stuttgart: Sofort eine Preisspanne sehen und die fertige Anfrage per WhatsApp senden.">
   <link rel="canonical" href="https://gausdienstleistungen.de/preisrechner.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gausdienstleistungen – Sonderfahrten, Umzüge &amp; Beiladungen">
-  <meta property="og:description" content="Transporte deutschlandweit ab Stuttgart: Sonderfahrten, Umzüge und Beiladungen zum fairen Festpreis. Anfrage per WhatsApp – schnelle Rückmeldung.">
+  <meta property="og:title" content="Preisrechner für Umzug &amp; Transport – Gausdienstleistungen">
+  <meta property="og:description" content="Preisrechner für Umzüge, Transporte und Beiladungen ab Stuttgart: Sofort eine Preisspanne sehen und die fertige Anfrage per WhatsApp senden.">
   <meta property="og:url" content="https://gausdienstleistungen.de/preisrechner.html">
   <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://gausdienstleistungen.de/bilder/hero.jpg">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MovingCompany",
-    "name": "Gausdienstleistungen",
-    "description": "Sonderfahrten, Umzüge und Beiladungen deutschlandweit ab Stuttgart.",
-    "url": "https://gausdienstleistungen.de/",
-    "telephone": "+491626806273",
-    "email": "gaus@gausdienstleistungen.de",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Engelboldstraße 52",
-      "postalCode": "70569",
-      "addressLocality": "Stuttgart",
-      "addressCountry": "DE"
-    },
-    "areaServed": { "@type": "Country", "name": "Deutschland" },
-    "founder": { "@type": "Person", "name": "Julian Gaus" },
-    "priceRange": "€€"
-  }
-  </script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="index.html">
-        <span class="brand-name">Gaus</span>
-        <span class="brand-tag">Dienstleistungen</span>
+      <a class="brand" href="index.html" aria-label="Gausdienstleistungen – Startseite">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-text"><span class="brand-name">Gaus</span><span class="brand-tag">Dienstleistungen</span></span>
       </a>
-      <p class="header-kontakt">
-        <a class="header-tel" href="tel:+491626806273">0162&nbsp;6806273</a>
-        <span class="header-sub">Anruf oder WhatsApp</span>
-      </p>
+      <nav class="nav" id="hauptmenue" aria-label="Hauptmenü">
+        <a href="index.html">Home</a>
+        <div class="nav-drop">
+          <button type="button" aria-expanded="false">Leistungen</button>
+          <div class="nav-menu">
+          <a href="umzug-stuttgart.html">Umzug</a>
+          <a href="entruempelung-stuttgart.html">Entrümpelung</a>
+          <a href="transport-stuttgart.html">Transport</a>
+          <a href="umzug-stuttgart-berlin.html">Stuttgart ⇄ Berlin</a>
+          <a href="preisrechner.html">Preisrechner</a>
+          </div>
+        </div>
+        <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#gebiet">Einsatzgebiet</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="#rechner">Kontakt</a>
+      </nav>
+      <a class="btn-anruf" href="tel:+491626806273">Jetzt anrufen <span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span></a>
+      <button class="menu-knopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <section class="hero hero-klein">
+  <section class="page-hero">
     <div class="wrap">
-      <p><a class="hero-back" href="index.html">← Zur Startseite</a></p>
-      <h1>Preisrechner: Umzüge, Transporte &amp;&nbsp;Beiladungen</h1>
-      <p class="hero-sub">Deutschlandweit ab Stuttgart – persönlich, kurzfristig und zum fairen Festpreis.
-         Sie schreiben, was transportiert werden soll. Sie bekommen schnell eine klare Antwort mit Preis.</p>
-      <div class="hero-cta">
-        <a class="btn btn-wa" href="https://wa.me/491626806273?text=Hallo%20Julian%2C%20ich%20habe%20eine%20Transportanfrage." target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.5 0-9.98 4.47-9.98 9.97 0 1.76.46 3.47 1.34 4.98L2 22l5.18-1.36a9.96 9.96 0 0 0 4.86 1.24h.01c5.5 0 9.97-4.47 9.97-9.97A9.9 9.9 0 0 0 19.1 4.9 9.9 9.9 0 0 0 12.04 2Zm0 18.2h-.01a8.3 8.3 0 0 1-4.22-1.16l-.3-.18-3.07.8.82-3-.2-.3a8.26 8.26 0 0 1-1.27-4.4c0-4.56 3.72-8.27 8.28-8.27a8.2 8.2 0 0 1 5.85 2.43 8.2 8.2 0 0 1 2.42 5.86c0 4.56-3.71 8.27-8.27 8.27h-.03Zm4.54-6.2c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.38-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.55-1.34-.76-1.84-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.43.06-.66.3-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
-          Per WhatsApp anfragen
-        </a>
-        <a class="btn btn-call" href="tel:+491626806273">Jetzt anrufen</a>
-      </div>
-      <p class="hero-note">Unverbindliche Anfrage – Sie erhalten ein Festpreis-Angebot, bevor irgendetwas verbindlich wird.</p>
+      <p class="kicker">Preisrechner</p>
+      <h1>Was kostet Ihr Umzug oder Transport?</h1>
+      <p>Füllen Sie das Formular aus – Sie sehen sofort eine Preisspanne. Der Knopf öffnet WhatsApp mit Ihrer fertigen
+         Anfrage inklusive Preis. Die Berechnung läuft komplett in Ihrem Browser, es werden keine Daten übertragen.
+         Für Entrümpelungen schicken Sie uns am besten <a href="entruempelung-stuttgart.html">Fotos</a>.</p>
     </div>
   </section>
 
   <main>
-
-    <section id="leistungen" class="section">
+    <section id="rechner" class="section section-alt">
       <div class="wrap">
-        <h2>Unsere Leistungen</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Sonderfahrten</h3>
-            <p>Kurzfristige Direkt- und Expressfahrten in ganz Deutschland: Ihre Ladung fährt ohne Umwege
-               vom Absender zum Empfänger – auf Wunsch noch am selben Tag.</p>
-            <ul>
-              <li>Direktfahrt ohne Zwischenstopps</li>
-              <li>Jederzeit buchbar – deutschlandweit, auch am Wochenende</li>
-              <li>Eilige Sendungen, Maschinen, Möbel, Ersatzteile</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Umzüge</h3>
-            <p>Privatumzüge und kleine Firmenumzüge – vom Studentenzimmer bis zur Wohnung.
-               Wir laden, fahren und tragen, damit Ihr Umzug ein planbarer Tag wird und kein Kraftakt.</p>
-            <ul>
-              <li>In der Region Stuttgart und deutschlandweit</li>
-              <li>Tragen bis zur Etage inklusive Absprache vorab</li>
-              <li>Klarer Festpreis statt Überraschungen</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Beiladungen</h3>
-            <p>Die günstige Alternative: Ihre Sendung fährt auf einer ohnehin geplanten Tour mit –
-               Sie zahlen nur den Platz, den Ihre Ladung im Transporter belegt.</p>
-            <ul>
-              <li>Ideal für einzelne Möbel, Kartons und Kleinmengen</li>
-              <li>Häufig gefahren: Region Stuttgart und Stuttgart – Berlin</li>
-              <li>Deutlich günstiger als eine Direktfahrt</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="warum" class="section section-alt">
-      <div class="wrap">
-        <h2>Warum Gausdienstleistungen?</h2>
-        <div class="cards cards-4">
-          <div class="card card-slim">
-            <h3>Persönlich</h3>
-            <p>Kein Callcenter: Sie sprechen direkt mit Julian Gaus – von der Anfrage bis zur Ablieferung.</p>
-          </div>
-          <div class="card card-slim">
-            <h3>Schnelle Rückmeldung</h3>
-            <p>Anfragen werden zügig beantwortet, meist noch am selben Tag – per WhatsApp oft innerhalb weniger Stunden.</p>
-          </div>
-          <div class="card card-slim">
-            <h3>Fairer Festpreis</h3>
-            <p>Sie bekommen vorab einen klaren Preis. Keine versteckten Kosten, keine Überraschungen bei der Abrechnung.</p>
-          </div>
-          <div class="card card-slim">
-            <h3>Kurzfristig verfügbar</h3>
-            <p>Auch spontane Termine sind oft machbar – fragen Sie einfach an, wir sagen Ihnen ehrlich, was geht.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ablauf" class="section">
-      <div class="wrap">
-        <h2>So einfach läuft es ab</h2>
-        <ol class="steps">
-          <li class="card">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Anfrage senden</h3>
-            <p>Formular ausfüllen und per WhatsApp senden – oder direkt anrufen. Zwei Minuten genügen.</p>
-          </li>
-          <li class="card">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Festpreis erhalten</h3>
-            <p>Sie bekommen schnell ein klares Angebot mit Preis und möglichem Termin – unverbindlich.</p>
-          </li>
-          <li class="card">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Transport zum Wunschtermin</h3>
-            <p>Passt alles, wird gefahren: pünktlich abgeholt, sorgfältig transportiert, zuverlässig geliefert.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="anfrage" class="section section-alt">
-      <div class="wrap">
-        <h2>Preis berechnen &amp; anfragen</h2>
-        <p class="section-intro">Füllen Sie das Formular aus – Sie sehen sofort eine Preisschätzung,
-           und der Knopf öffnet WhatsApp mit Ihrer fertigen Anfrage inklusive Preis. Sie können sie dort
-           noch prüfen und ändern, bevor Sie sie absenden. Die Berechnung läuft komplett in Ihrem Browser –
-           es werden keine Daten über diese Website übertragen oder gespeichert.</p>
         <form id="anfrage-form" class="card form-card" novalidate>
           <div class="field">
             <label for="f-leistung">Leistung <span class="req">*</span></label>
@@ -309,7 +208,10 @@
 
     <section id="faq" class="section">
       <div class="wrap">
-        <h2>Häufige Fragen</h2>
+        <div class="sec-kopf">
+          <p class="kicker">FAQ</p>
+          <h2>Häufige Fragen zum Preisrechner</h2>
+        </div>
         <details class="card faq-item">
           <summary>Was ist eine Beiladung – und warum ist sie günstiger?</summary>
           <p>Bei einer Beiladung fährt Ihre Sendung auf einer Tour mit, die ohnehin stattfindet. Sie zahlen nur den
@@ -343,40 +245,45 @@
         </details>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="brand-name">Gaus</p>
-        <p>Gausdienstleistungen<br>
-           Inhaber: Julian Gaus<br>
-           Engelboldstraße&nbsp;52<br>
-           70569&nbsp;Stuttgart</p>
+    <div class="wrap">
+      <div class="fuss-oben">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span class="brand-text"><span class="brand-name">Gaus</span><span class="brand-tag">Dienstleistungen</span></span>
+        </a>
+        <nav class="fuss-links" aria-label="Leistungen">
+        <a href="umzug-stuttgart.html">Umzug</a>
+        <a href="entruempelung-stuttgart.html">Entrümpelung</a>
+        <a href="transport-stuttgart.html">Transport</a>
+        <a href="umzug-stuttgart-berlin.html">Stuttgart ⇄ Berlin</a>
+        <a href="preisrechner.html">Preisrechner</a>
+        </nav>
       </div>
-      <div>
-        <p><strong>Kontakt</strong></p>
-        <p>
-          Telefon / WhatsApp:<br><a href="tel:+491626806273">0162&nbsp;6806273</a><br>
-          E-Mail:<br><a href="mailto:gaus@gausdienstleistungen.de">gaus@gausdienstleistungen.de</a>
-        </p>
+      <div class="fuss-mitte">
+        <h2>Ihr Kontakt zu uns.</h2>
+        <div class="fuss-zeilen">
+          <div class="fuss-zeile"><span>Kontakt</span><p><a href="tel:+491626806273">0162&nbsp;6806273</a><br><a href="mailto:gaus@gausdienstleistungen.de">gaus@gausdienstleistungen.de</a></p></div>
+          <div class="fuss-zeile"><span>Adresse</span><p>Gausdienstleistungen · Inhaber Julian Gaus<br>Engelboldstraße&nbsp;52, 70569&nbsp;Stuttgart</p></div>
+          <div class="fuss-zeile"><span>Einsatzgebiet</span><p>Stuttgart &amp; Region · deutschlandweit<br>regelmäßig Stuttgart ⇄ Berlin</p></div>
+        </div>
       </div>
-      <div>
-        <p><strong>Rechtliches</strong></p>
-        <p>
-          <a href="impressum.html">Impressum</a><br>
-          <a href="datenschutz.html">Datenschutzerklärung</a>
-        </p>
+      <div class="fuss-unten">
+        <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="preisrechner.html">Preisrechner</a></nav>
+        <span>© 2026 Gausdienstleistungen · Umzug, Entrümpelung &amp; Transport aus Stuttgart</span>
       </div>
-    </div>
-    <div class="wrap footer-note">
-      <p>Sonderfahrten, Umzüge und Beiladungen – deutschlandweit ab Stuttgart.</p>
     </div>
   </footer>
 
+  <nav class="mobile-bar" aria-label="Schnellkontakt">
+    <a class="mobile-bar-call" href="tel:+491626806273">Anrufen</a>
+    <a class="mobile-bar-wa" href="https://wa.me/491626806273?text=Hallo%20Julian%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
   <script src="plz-daten.js"></script>
   <script src="rechner.js"></script>
   <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
