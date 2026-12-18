@@ -1,4 +1,4 @@
-/* Gausdienstleistungen – Kopfzeile, Menü und Anfrage-Assistent
+/* Gaus Dienstleistungen – Kopfzeile, Menü und Anfrage-Assistent
    Der Assistent baut aus den Antworten eine fertige Nachricht und öffnet
    WhatsApp (wa.me) oder das E-Mail-Programm (mailto). Es werden keine Daten
    an diese Website oder Dritte übertragen – gesendet wird erst, wenn der
@@ -240,6 +240,8 @@
     this.el.querySelectorAll("[data-senden]").forEach(function (b) {
       b.addEventListener("click", function () {
         var text = self.nachricht();
+        // Für die freiwillige Werbemessung (werbemessung.js) – zählt nur, wenn eingewilligt wurde.
+        document.dispatchEvent(new CustomEvent("gaus:handoff", { detail: b.getAttribute("data-senden") === "email" ? "email" : "whatsapp" }));
         if (b.getAttribute("data-senden") === "email") {
           var betreff = "Anfrage: " + self.d.leistung + " – " + self.d.von;
           window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);

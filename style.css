@@ -524,3 +524,20 @@ textarea { resize: vertical; }
   .btn { width: 100%; }
   .wz-fuss .btn, .mehr, .btn-anruf { width: auto; }
 }
+
+/* ── Einwilligung Werbemessung (werbemessung.js, nur Startseite) ── */
+
+.einwilligung {
+  position: fixed; inset: auto 0 1rem; margin: auto; z-index: 2147483647;
+  width: min(94vw, 540px); max-height: 85dvh; overflow: auto;
+  border: 0; border-top: 3px solid var(--green); border-radius: 14px;
+  background: #fff; color: var(--text); padding: 24px;
+  font-family: var(--sans); font-size: 15px; line-height: 1.5; box-shadow: var(--shadow-strong);
+}
+.einwilligung::backdrop { background: rgba(10, 22, 32, 0.45); }
+.einwilligung strong { font-family: var(--head); font-size: 1.15rem; font-weight: 500; }
+.einwilligung p { margin: 10px 0 16px; }
+.einwilligung-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+.einwilligung-knoepfe .btn { flex: 1; min-width: 140px; width: auto; }
+.einwilligung-link { background: none; border: 0; padding: 0; color: #fff; font: inherit; font-size: inherit; cursor: pointer; }
+.einwilligung-link:hover { color: var(--green); }
