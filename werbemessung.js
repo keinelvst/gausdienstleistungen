@@ -1,13 +1,13 @@
 /* Gaus Dienstleistungen – freiwillige Werbemessung (nur Startseite)
    Lädt den OpenAI Pixel ausschließlich nach Einwilligung. Gemessen werden
-   Seitenaufruf, Klicks auf Telefon/E-Mail/WhatsApp und das Öffnen einer
+   Seitenaufruf, Formularschritte, Klicks auf Telefon/E-Mail/WhatsApp und das Öffnen einer
    vorbereiteten Nachricht aus dem Anfrage-Assistenten (Ereignis
    „gaus:handoff“ aus site.js). Kein Nachrichtentext wird übermittelt.
    Auswahl wird 180 Tage im Browser gespeichert; Widerruf über
    „Werbemessung“ im Seitenfuß. Beschrieben in datenschutz.html#werbung. */
 (function () {
   "use strict";
-  const key = "gaus-ads-v1";
+  const key = "gaus-ads-v2";
   let active = false;
 
   function read() {
@@ -22,7 +22,7 @@
   panel.setAttribute("aria-label", "Werbemessung");
   panel.innerHTML =
     '<strong>Werbemessung erlauben?</strong>' +
-    '<p>Mit Ihrer Zustimmung nutzt diese Seite den OpenAI Pixel und Cookies, um Seitenaufrufe und Kontaktklicks ' +
+    '<p>Mit Ihrer Zustimmung nutzt diese Seite den OpenAI Pixel und Cookies, um Seitenaufrufe, Formularschritte und Kontaktklicks ' +
     'ChatGPT-Anzeigen zuzuordnen. OpenAI kann dabei erkannte Kontaktdaten wie E-Mail und Telefon als Hashwerte ' +
     'abgleichen. Ohne Zustimmung bleibt die Website vollständig nutzbar. Widerruf jederzeit unter „Werbemessung“ ' +
     'im Seitenfuß. <a href="datenschutz.html#werbung">Details</a></p>' +
@@ -82,6 +82,12 @@
     if (a.protocol === "tel:") measure("phone_click");
     else if (a.protocol === "mailto:") measure("email_click");
     else if (a.hostname === "wa.me") measure("whatsapp_click");
+  });
+  const seenSteps = new Set();
+  document.addEventListener("gaus:step", function(e) {
+    if (!active || ![2,3,4,5,6].includes(e.detail) || seenSteps.has(e.detail)) return;
+    seenSteps.add(e.detail);
+    measure("form_step_" + e.detail);
   });
   document.addEventListener("gaus:handoff", function (e) { measure(e.detail === "email" ? "form_email_open" : "form_whatsapp_open"); });
   window.addEventListener("storage", function (e) { if (e.key === key && read() !== true) stop(); });

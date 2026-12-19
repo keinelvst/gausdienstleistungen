@@ -190,12 +190,13 @@
       if (d.name) zeilen.push(["Name", d.name]);
       html = this.rahmen('<p class="wz-frage">' + t("Fast geschafft – so geht Ihre Anfrage raus:", "Almost done – this is your request:") + '</p><ul class="wz-liste">' +
         zeilen.map(function (z) { return "<li><span>" + esc(z[0]) + "</span><span>" + esc(z[1]) + "</span></li>"; }).join("") + "</ul>" +
-        '<button type="button" class="btn btn-wa btn-block" data-senden="whatsapp">' + WA_ICON + t("Per WhatsApp senden", "Send via WhatsApp") + "</button>" +
-        '<button type="button" class="btn btn-outline btn-block" data-senden="email">' + t("Per E-Mail senden", "Send via email") + '</button>' +
+        '<button type="button" class="btn btn-wa btn-block" data-senden="whatsapp">' + WA_ICON + t("WhatsApp öffnen", "Open WhatsApp") + "</button>" +
+        '<button type="button" class="btn btn-outline btn-block" data-senden="email">' + t("E-Mail öffnen", "Open email") + '</button>' +
         '<p class="wz-tipp">' + t("Tipp: Hängen Sie in WhatsApp gleich ein paar Fotos an – dann wird der Preis genauer.", "Tip: attach a few photos in WhatsApp – the price will be more accurate.") + '</p>', true, "");
     }
     this.el.innerHTML = html;
     this.binde();
+    if (this.schritt > 1) document.dispatchEvent(new CustomEvent("gaus:step", {detail:this.schritt}));
   };
 
   Wizard.prototype.id = function (n) {
