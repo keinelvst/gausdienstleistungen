@@ -196,7 +196,6 @@
     }
     this.el.innerHTML = html;
     this.binde();
-    if (this.schritt > 1) document.dispatchEvent(new CustomEvent("gaus:step", {detail:this.schritt}));
   };
 
   Wizard.prototype.id = function (n) {
@@ -273,8 +272,6 @@
     this.el.querySelectorAll("[data-senden]").forEach(function (b) {
       b.addEventListener("click", function () {
         var text = self.nachricht();
-        // Für die freiwillige Werbemessung (werbemessung.js) – zählt nur, wenn eingewilligt wurde.
-        document.dispatchEvent(new CustomEvent("gaus:handoff", { detail: b.getAttribute("data-senden") === "email" ? "email" : "whatsapp" }));
         if (b.getAttribute("data-senden") === "email") {
           var betreff = t("Anfrage: ", "Request: ") + anzeige(self.d.leistung) + " – " + self.d.von;
           window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);

@@ -526,23 +526,6 @@ textarea { resize: vertical; }
   .wz-fuss .btn, .mehr, .btn-anruf { width: auto; }
 }
 
-/* ── Einwilligung Werbemessung (werbemessung.js, nur Startseite) ── */
-
-.einwilligung {
-  position: fixed; inset: auto auto 12px 12px; margin: 0; z-index: 75;
-  width: min(calc(100vw - 24px), 480px); max-height: 42dvh; overflow: auto;
-  border: 0; border-top: 3px solid var(--green); border-radius: 14px;
-  background: #fff; color: var(--text); padding: 14px;
-  font-family: var(--sans); font-size: 15px; line-height: 1.5; box-shadow: var(--shadow-strong);
-}
-
-.einwilligung strong { font-family: var(--head); font-size: 1.15rem; font-weight: 500; }
-.einwilligung p { margin: 5px 0 10px; }
-.einwilligung-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
-.einwilligung-knoepfe .btn { flex: 1; min-width: 0; width: auto; padding: 11px 6px; font-size: .94rem; }
-.einwilligung-link { background: none; border: 0; padding: 0; color: #fff; font: inherit; font-size: inherit; cursor: pointer; }
-.einwilligung-link:hover { color: var(--green); }
-
 /* ── SEO-Bausteine: Preistabellen, Kurzprofil, Pfad, Ratgeber ── */
 
 .zwei-spalten.oben { align-items: start; }
@@ -615,14 +598,6 @@ textarea { resize: vertical; }
 @media(max-width:640px){.hero{background-image:var(--small)}}
 h1,h2,h3,.g-links a,.mehr{overflow-wrap:anywhere;hyphens:auto}
 
-.einwilligung p {font-size: .84rem;line-height:1.4}
-.einwilligung[hidden],body:has(.menu-offen) .einwilligung {display:none}
-body:has(.einwilligung:not([hidden])) {padding-bottom:calc(42dvh + 84px)}
-html:has(.einwilligung:not([hidden])) {scroll-padding-bottom:calc(42dvh + 84px)}
-@media(max-width:760px){
- .einwilligung {bottom:calc(68px + env(safe-area-inset-bottom)); max-height:38dvh}
- .einwilligung strong{font-size:1rem}
-}
 @media(min-width:901px){
  .nav-menu{max-height:calc(100dvh - 110px);overflow:auto;min-width:280px}
  .nav-menu a{padding:7px 12px}
@@ -639,5 +614,4 @@ html:has(.einwilligung:not([hidden])) {scroll-padding-bottom:calc(42dvh + 84px)}
 .richtwerte thead {background:#eff6f0;color:var(--ink)}
 .richtwerte td,.richtwerte th:last-child {text-align:right;white-space:nowrap}
 @media(max-width:480px){.richtwerte{font-size:.9rem}}
-@media print{.einwilligung{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
