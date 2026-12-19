@@ -17,15 +17,13 @@
     } catch (e) { return null; }
   }
 
-  const panel = document.createElement("dialog");
+  const panel = document.createElement("aside");
+  panel.hidden = true;
   panel.className = "einwilligung";
   panel.setAttribute("aria-label", "Werbemessung");
   panel.innerHTML =
     '<strong>Werbemessung erlauben?</strong>' +
-    '<p>Mit Ihrer Zustimmung nutzt diese Seite den OpenAI Pixel und Cookies, um Seitenaufrufe, Formularschritte und Kontaktklicks ' +
-    'ChatGPT-Anzeigen zuzuordnen. OpenAI kann dabei erkannte Kontaktdaten wie E-Mail und Telefon als Hashwerte ' +
-    'abgleichen. Ohne Zustimmung bleibt die Website vollständig nutzbar. Widerruf jederzeit unter „Werbemessung“ ' +
-    'im Seitenfuß. <a href="datenschutz.html#werbung">Details</a></p>' +
+    '<p>Der OpenAI-Pixel misst mit Cookies Aufrufe, Formularschritte und Kontaktklicks für ChatGPT-Anzeigen. OpenAI kann gehashte Kontaktdaten abgleichen. Widerruf im Seitenfuß. <a href="datenschutz.html#werbung">Details</a></p>' +
     '<div class="einwilligung-knoepfe"></div>';
   document.body.append(panel);
 
@@ -52,7 +50,7 @@
 
   function choose(allow) {
     try { localStorage.setItem(key, JSON.stringify({ allow: allow, until: Date.now() + 15552000000 })); } catch (e) {}
-    panel.close();
+    panel.hidden = true;
     if (allow) enable(); else stop();
   }
 
@@ -70,7 +68,7 @@
   settings.type = "button";
   settings.className = "einwilligung-link";
   settings.textContent = "Werbemessung";
-  settings.onclick = function () { if (!panel.open) panel.showModal(); };
+  settings.onclick = function () { panel.hidden = false; knoepfe.querySelector("button").focus(); };
   (document.querySelector("footer a[href='datenschutz.html']") || document.querySelector("footer") || document.body.lastElementChild).after(settings);
 
   function measure(name) {
@@ -92,7 +90,10 @@
   document.addEventListener("gaus:handoff", function (e) { measure(e.detail === "email" ? "form_email_open" : "form_whatsapp_open"); });
   window.addEventListener("storage", function (e) { if (e.key === key && read() !== true) stop(); });
 
+  panel.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") { panel.hidden = true; settings.focus(); }
+  });
   const choice = read();
   if (choice === true) enable();
-  else if (choice !== false) panel.showModal();
+  else if (choice !== false) panel.hidden = false;
 })();
