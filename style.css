@@ -615,3 +615,26 @@ h1,h2,h3,.g-links a,.mehr{overflow-wrap:anywhere;hyphens:auto}
 .richtwerte td,.richtwerte th:last-child {text-align:right;white-space:nowrap}
 @media(max-width:480px){.richtwerte{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.nav-extra {position:relative}
+.nav-extra summary {cursor:pointer;font-size:.98rem;font-weight:500;padding:8px 0}
+.nav-extra[open] .nav-menu {display:block;left:auto;right:0}
+.kontakt-hero {padding:150px 0 70px}
+.kontakt-hero h1,.kontakt-mail a {color:white}
+.kontakt-mail {margin:20px 0;overflow-wrap:anywhere}
+@media(min-width:901px){
+  .nav-gaus {gap:16px;white-space:nowrap}
+  .header-row:has(.nav-gaus) {gap:18px}
+}
+@media(min-width:901px) and (max-width:1130px){
+  .nav-gaus + .btn-anruf {display:none}
+  .nav-gaus {gap:12px}
+  .nav-gaus > a,.nav-extra summary {font-size:.91rem}
+}
+@media(max-width:900px){
+  .nav-extra summary {padding:14px 4px}
+  .nav-extra:not([open]) .nav-menu {display:none}
+  .kontakt-hero {padding:116px 0 48px}
+}
+.kontakt-hero .wizard a.btn-outline {color:var(--ink)}
+.nav-gaus .nav-extra a.aktiv {color:var(--green-text);font-weight:700}

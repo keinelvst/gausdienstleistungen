@@ -301,11 +301,21 @@
         a.addEventListener("click", function () { kopf.classList.remove("menu-offen"); knopf.setAttribute("aria-expanded", "false"); });
       });
     }
-    var drop = kopf.querySelector(".nav-drop > button");
-    if (drop) drop.addEventListener("click", function () {
-      var o = drop.parentNode.classList.toggle("offen");
-      drop.setAttribute("aria-expanded", o ? "true" : "false");
-    });
+    var extra = kopf.querySelector(".nav-extra");
+    if (extra) {
+      document.addEventListener("click", function (event) {
+        if (!extra.contains(event.target) || event.target.closest("a")) extra.open = false;
+      });
+      document.addEventListener("focusin", function (event) {
+        if (!extra.contains(event.target)) extra.open = false;
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && extra.open) {
+          extra.open = false;
+          extra.querySelector("summary").focus();
+        }
+      });
+    }
   }
 
   // ── Anzeigen-Parameter auf der Startseite ───────────────────────
